@@ -95,13 +95,13 @@ export function SignupPage() {
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <>
             <div className="grid grid-cols-2 gap-3">
-              <input className="input" aria-label="First name" autoComplete="given-name" placeholder="Your legal or preferred first name" value={fields.firstName} onChange={(event) => updateField('firstName', event.target.value)} />
-              <input className="input" aria-label="Last name" autoComplete="family-name" placeholder="Your family or last name" value={fields.lastName} onChange={(event) => updateField('lastName', event.target.value)} />
+              <input className="input" aria-label="First name" autoComplete="given-name" placeholder="First name" value={fields.firstName} onChange={(event) => updateField('firstName', event.target.value)} />
+              <input className="input" aria-label="Last name" autoComplete="family-name" placeholder="Last name" value={fields.lastName} onChange={(event) => updateField('lastName', event.target.value)} />
             </div>
-            <input className="input" aria-label="Username" autoComplete="username" placeholder="Choose a unique username, e.g. alex_smith" value={fields.username} onChange={(event) => updateField('username', event.target.value)} />
-            <input className="input" type="email" aria-label="Email address" autoComplete="email" placeholder="Email for verification and login, e.g. you@example.com" value={fields.email} onChange={(event) => updateField('email', event.target.value)} />
-            <input className="input" type={showPasswords ? 'text' : 'password'} aria-label="Password" autoComplete="new-password" placeholder="Create a 12+ character password with a number and symbol" value={fields.password} onChange={(event) => updateField('password', event.target.value)} />
-            <input className="input" type={showPasswords ? 'text' : 'password'} aria-label="Confirm password" autoComplete="new-password" placeholder="Re-enter the same password to confirm it" value={fields.confirmPassword} onChange={(event) => updateField('confirmPassword', event.target.value)} />
+            <input className="input" aria-label="Username" autoComplete="username" placeholder="Username" value={fields.username} onChange={(event) => updateField('username', event.target.value)} />
+            <input className="input" type="email" aria-label="Email address" autoComplete="email" placeholder="Email address" value={fields.email} onChange={(event) => updateField('email', event.target.value)} />
+            <input className="input" type={showPasswords ? 'text' : 'password'} aria-label="Password" autoComplete="new-password" placeholder="Password (12+ characters)" value={fields.password} onChange={(event) => updateField('password', event.target.value)} />
+            <input className="input" type={showPasswords ? 'text' : 'password'} aria-label="Confirm password" autoComplete="new-password" placeholder="Confirm password" value={fields.confirmPassword} onChange={(event) => updateField('confirmPassword', event.target.value)} />
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showPasswords} onChange={() => setShowPasswords((value) => !value)} /> Show passwords</label>
             <p className="text-xs text-slate-500">Use at least 12 characters with uppercase, lowercase, a number, and a symbol.</p>
         </>

@@ -46,7 +46,7 @@ export function FeedPage() {
       <form className="card" onSubmit={submit}>
         <textarea
           className="input"
-          placeholder="Share something with your chosen circle..."
+          placeholder="What's on your mind?"
           value={content}
           onChange={(event) => setContent(event.target.value)}
           maxLength={10_000}

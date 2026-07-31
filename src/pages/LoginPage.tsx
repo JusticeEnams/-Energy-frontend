@@ -37,8 +37,8 @@ export function LoginPage() {
       <form className="card w-full max-w-md space-y-4" onSubmit={submit}>
         <h1 className="text-2xl font-bold">Welcome aboard</h1>
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <input className="input" type="email" aria-label="Email address" autoComplete="email" placeholder="Enter the email used to create your account" value={email} onChange={(event) => setEmail(event.target.value)} required />
-        <div className="relative"><input className="input pr-16" type={showPassword ? 'text' : 'password'} aria-label="Password" autoComplete="current-password" placeholder="Enter your account password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button type="button" className="absolute right-3 top-3 text-sm font-semibold text-blue-700" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'Hide' : 'Show'}</button></div>
+        <input className="input" type="email" aria-label="Email address" autoComplete="email" placeholder="Email address" value={email} onChange={(event) => setEmail(event.target.value)} required />
+        <div className="relative"><input className="input pr-16" type={showPassword ? 'text' : 'password'} aria-label="Password" autoComplete="current-password" placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button type="button" className="absolute right-3 top-3 text-sm font-semibold text-blue-700" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'Hide' : 'Show'}</button></div>
         <button className="btn btn-primary w-full disabled:opacity-60" disabled={submitting}>
           {submitting ? 'Connecting…' : 'Log in'}
         </button>
