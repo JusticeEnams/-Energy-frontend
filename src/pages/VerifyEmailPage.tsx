@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'wouter';
 import { api, getApiError } from '../services/api';
 
 export function VerifyEmailPage() {
-  const [params] = useSearchParams();
+  const params = new URLSearchParams(window.location.search);
   const email = params.get('email') ?? '';
   const token = params.get('token') ?? '';
   const validLink = Boolean(email && token);
@@ -25,7 +25,7 @@ export function VerifyEmailPage() {
           <>
             <h1 className="text-2xl font-bold">Invalid verification link</h1>
             <p className="text-red-700">This link is incomplete. Request a new verification email.</p>
-            <Link className="btn btn-primary block" to="/signup">Return to registration</Link>
+            <Link className="btn btn-primary block" href="/signup">Return to registration</Link>
           </>
         )}
         {validLink && verification.isPending && (
@@ -38,14 +38,14 @@ export function VerifyEmailPage() {
           <>
             <h1 className="text-2xl font-bold">Verification failed</h1>
             <p role="alert" className="text-red-700">{getApiError(verification.error)}</p>
-            <Link className="btn btn-primary block" to="/signup">Request another link</Link>
+            <Link className="btn btn-primary block" href="/signup">Request another link</Link>
           </>
         )}
         {verification.isSuccess && (
           <>
             <h1 className="text-2xl font-bold">Email verified</h1>
             <p className="text-green-700">Your account has been created successfully.</p>
-            <Link className="btn btn-primary block" to="/login">Log in</Link>
+            <Link className="btn btn-primary block" href="/login">Log in</Link>
           </>
         )}
       </section>
