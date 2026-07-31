@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'wouter';
 import { z } from 'zod';
 import { ApiResponse, api, getApiError } from '../services/api';
 
@@ -82,7 +82,7 @@ export function SignupPage() {
           <button type="button" className="btn w-full" onClick={() => { setVerification(null); setError(''); }}>
             Change registration details
           </button>
-          <Link className="block text-sm font-semibold text-blue-700" to="/login">Back to login</Link>
+          <Link className="block text-sm font-semibold text-blue-700" href="/login">Back to login</Link>
         </section>
       </main>
     );
@@ -109,7 +109,7 @@ export function SignupPage() {
           {submitting ? 'Sending verification email…' : 'Email me a verification link'}
         </button>
         <p className="text-center text-sm text-slate-600">
-          Already a member? <Link className="font-semibold text-blue-700" to="/login">Log in</Link>
+          Already a member? <Link className="font-semibold text-blue-700" href="/login">Log in</Link>
         </p>
       </form>
     </main>

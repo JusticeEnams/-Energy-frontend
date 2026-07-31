@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'wouter';
 import { ApiResponse, api, getApiError } from '../services/api';
 import { User, useAuthStore } from '../store/authStore';
 
@@ -9,8 +9,7 @@ type LoginResponse = {
 };
 
 export function LoginPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [, navigate] = useLocation();
   const setSession = useAuthStore((state) => state.setSession);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,9 +36,6 @@ export function LoginPage() {
     <main className="min-h-screen grid place-items-center p-5">
       <form className="card w-full max-w-md space-y-4" onSubmit={submit}>
         <h1 className="text-2xl font-bold">Welcome aboard</h1>
-        {location.state?.message && (
-          <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">{location.state.message}</p>
-        )}
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <input className="input" type="email" aria-label="Email address" autoComplete="email" placeholder="Enter the email used to create your account" value={email} onChange={(event) => setEmail(event.target.value)} required />
         <div className="relative"><input className="input pr-16" type={showPassword ? 'text' : 'password'} aria-label="Password" autoComplete="current-password" placeholder="Enter your account password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button type="button" className="absolute right-3 top-3 text-sm font-semibold text-blue-700" onClick={() => setShowPassword((value) => !value)}>{showPassword ? 'Hide' : 'Show'}</button></div>
@@ -47,7 +43,7 @@ export function LoginPage() {
           {submitting ? 'Connecting…' : 'Log in'}
         </button>
         <p className="text-center text-sm text-slate-600">
-          New here? <Link className="font-semibold text-blue-700" to="/signup">Verify your email first</Link>
+          New here? <Link className="font-semibold text-blue-700" href="/signup">Verify your email first</Link>
         </p>
       </form>
     </main>

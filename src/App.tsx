@@ -1,4 +1,5 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Redirect, Route, Switch } from 'wouter';
 import { AppShell } from './components/AppShell';
 import { useAuthStore } from './store/authStore';
 import { LandingPage } from './pages/LandingPage';
@@ -13,30 +14,26 @@ import { MessagesPage } from './pages/MessagesPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { FriendsPage } from './pages/FriendsPage';
 
-function ProtectedRoute() {
+function ProtectedRoute({ children }: { children: ReactNode }) {
   const token = useAuthStore((state) => state.token);
-  return token ? <Outlet /> : <Navigate to="/login" replace />;
+  return token ? <AppShell>{children}</AppShell> : <Redirect to="/login" replace />;
 }
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="/verify-email" element={<VerifyEmailPage />} />
-      <Route element={<ProtectedRoute />}>
-        <Route element={<AppShell />}>
-          <Route path="/feed" element={<FeedPage />} />
-          <Route path="/gangs" element={<GangsPage />} />
-          <Route path="/gangs/:gangId" element={<GangRoomPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/messages" element={<MessagesPage />} />
-          <Route path="/friends" element={<FriendsPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-        </Route>
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Switch>
+      <Route path="/" component={LandingPage} />
+      <Route path="/login" component={LoginPage} />
+      <Route path="/signup" component={SignupPage} />
+      <Route path="/verify-email" component={VerifyEmailPage} />
+      <Route path="/feed"><ProtectedRoute><FeedPage /></ProtectedRoute></Route>
+      <Route path="/gangs"><ProtectedRoute><GangsPage /></ProtectedRoute></Route>
+      <Route path="/gangs/:gangId"><ProtectedRoute><GangRoomPage /></ProtectedRoute></Route>
+      <Route path="/privacy"><ProtectedRoute><PrivacyPage /></ProtectedRoute></Route>
+      <Route path="/messages"><ProtectedRoute><MessagesPage /></ProtectedRoute></Route>
+      <Route path="/friends"><ProtectedRoute><FriendsPage /></ProtectedRoute></Route>
+      <Route path="/profile"><ProtectedRoute><ProfilePage /></ProtectedRoute></Route>
+      <Route><Redirect to="/" replace /></Route>
+    </Switch>
   );
 }
